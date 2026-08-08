@@ -8,7 +8,7 @@ cat("Created directory:", output_dir, "\n")
 
 source("DTvsfDT_alg.R")
 
-lambda <- 1.5
+lambda <- 2.5
 dt <- 45
 
 keep_trav_cost <-c()
