@@ -8,7 +8,7 @@ cat("Created directory:", output_dir, "\n")
 
 source("DTvsfDT_alg.R")
 
-lambda <- 3.5
+lambda <- 0.5
 dt <- 45
 
 keep_trav_cost <-c()
@@ -20,7 +20,7 @@ keep_margin <-c()
 
 
 
-for(ii in 91:100){
+for(ii in 1:100){
   
   obs_gen_para <- read.csv(paste0("pattern/lambda_", lambda, "_", ii, ".csv"))
   the_result <- fDT_Alg_Save(obs_gen_para, dt)
@@ -28,16 +28,12 @@ for(ii in 91:100){
   keep_trav_cost <- c(keep_trav_cost, the_result$trav_cost)
   
   keep_rank[[as.character(ii)]] <- the_result$rank_edges
-  keep_seq[[as.character(ii)]] <- the_result$full_edge
   
-  keep_margin <- c(keep_margin, the_result$avg_margin)
   
 }
 
 final_result <- list(trav_cost = keep_trav_cost,
-                     rank = keep_rank, 
-                     seq = keep_seq,
-                     margin = keep_margin)
+                     rank = keep_rank)
 
 file_name <- file.path(output_dir, paste0("lambda_", dt, "_", lambda, ".rds"))
 saveRDS(final_result, file = file_name)
